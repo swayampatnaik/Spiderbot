@@ -1,5 +1,6 @@
 
 import numpy as np
+import os
 
 
 # DATASET PARAMETERS
@@ -21,11 +22,15 @@ def create_inputs():
 
 
 
-# CREATE TEMPORARY TARGET DATA
+# LOAD GA-GENERATED TARGET DATA
 def create_targets():
 
-    # Generate 300 poses, each containing 24 joint angles.
-    targets = np.zeros((NUMBER_OF_POSES, NUMBER_OF_JOINTS))
+    dataset_path = os.path.join(
+        os.path.dirname(__file__),
+        "best_chromosome_009.csv"
+    )
+
+    targets = np.loadtxt(dataset_path, delimiter=",")
 
     return targets
 
