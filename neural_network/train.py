@@ -1,4 +1,5 @@
 import numpy as np
+import os
 
 from dataset import create_dataset
 from neural_network import (
@@ -60,6 +61,24 @@ def train_network():
 if __name__ == "__main__":
 
     parameters, loss_history = train_network()
+    
+    # Save trained network parameters.
+    model_path = os.path.join(
+        os.path.dirname(__file__),
+        "model_parameters.npz"
+    )
+
+    np.savez(
+        model_path,
+        weights_1=parameters[0],
+        biases_1=parameters[1],
+        weights_2=parameters[2],
+        biases_2=parameters[3],
+        weights_3=parameters[4],
+        biases_3=parameters[5]
+    )
+
+    print("Model saved to:", model_path)
 
     print("\nTraining completed!")
     print("Initial loss:", loss_history[0])
