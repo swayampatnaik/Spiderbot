@@ -3,7 +3,7 @@ from evaluation import evaluate_chromosome
 
 # Load the best chromosome from generation 5.
 chromosome = np.loadtxt(
-    "results/experiment_20261128_212754/best_chromosome_005.csv",
+    r"results\experiment_20261128_213237\best_chromosome_005.csv",
     delimiter=","
 )
 
