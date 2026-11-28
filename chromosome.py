@@ -12,14 +12,18 @@ chromosome_size = num_joints * num_frames
 # Webots motor limits, in radians.
 # From Webots, we found out the motor limits. 
 # Hip_max = 1.571, hip_min = -1.571, thigh_max = 1.571, thigh_min = -1.571, knee_max = 1.00, knee_min = -2.00
-hip_min = -1.571
-hip_max = 1.571
+# A small safety margin keeps generated angles within the limits.
 
-thigh_min = -1.571
-thigh_max = 1.571
+SAFETY_MARGIN = 0.001
 
-knee_min = -2.000
-knee_max = 1.000
+hip_min = -1.5708 + SAFETY_MARGIN
+hip_max = 1.5708 - SAFETY_MARGIN
+
+thigh_min = -1.5708 + SAFETY_MARGIN
+thigh_max = 1.5708 - SAFETY_MARGIN
+
+knee_min = -2.000 + SAFETY_MARGIN
+knee_max = 1.000 - SAFETY_MARGIN
 
 # Repeat the three joint limits for all eight legs.
 minimum_angles = np.array(
