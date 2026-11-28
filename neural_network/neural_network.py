@@ -73,6 +73,49 @@ def calculate_loss(predictions, targets):
     return loss
 
 
+
+# BACKPROPAGATION
+def backward_propagation(predictions, targets, parameters, cache):
+
+    # Retrieve network parameters.
+    weights_1, biases_1, weights_2, biases_2, weights_3, biases_3 = parameters
+
+    # Retrieve cached forward propagation values.
+    inputs, z1, a1, z2, a2 = cache
+
+    # Calculate output layer error.
+    d_predictions = 2 * (predictions - targets) / predictions.size
+
+    # Calculate gradients for output layer.
+    d_weights_3 = np.dot(a2.T, d_predictions)
+    d_biases_3 = np.sum(d_predictions, axis=0, keepdims=True)
+
+    # Pass error backwards through second hidden layer.
+    d_a2 = np.dot(d_predictions, weights_3.T)
+    d_z2 = d_a2 * relu_derivative(z2)
+
+    d_weights_2 = np.dot(a1.T, d_z2)
+    d_biases_2 = np.sum(d_z2, axis=0, keepdims=True)
+
+    # Pass error backwards through first hidden layer.
+    d_a1 = np.dot(d_z2, weights_2.T)
+    d_z1 = d_a1 * relu_derivative(z1)
+
+    d_weights_1 = np.dot(inputs.T, d_z1)
+    d_biases_1 = np.sum(d_z1, axis=0, keepdims=True)
+
+    # Return all calculated gradients.
+    gradients = (
+        d_weights_1, d_biases_1,
+        d_weights_2, d_biases_2,
+        d_weights_3, d_biases_3
+    )
+
+    return gradients
+
+
+
+
 # TEST NEURAL NETWORK
 if __name__ == "__main__":
 
