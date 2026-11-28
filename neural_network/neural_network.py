@@ -57,6 +57,12 @@ def create_network():
     return parameters
 
 
+# MEAN SQUARED ERROR LOSS FUNCTION
+def calculate_loss(predictions, targets):
+
+    loss = np.mean((predictions - targets) ** 2)
+    return loss
+
 
 # TEST NEURAL NETWORK
 if __name__ == "__main__":
