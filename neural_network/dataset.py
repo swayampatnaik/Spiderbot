@@ -56,3 +56,7 @@ if __name__ == "__main__":
 
     print("\nFirst input:", inputs[0])
     print("First target:", targets[0])
+
+    print("\nMinimum joint angle:", np.min(targets))
+    print("Maximum joint angle:", np.max(targets))
+    print("Mean joint angle:", np.mean(targets))
