@@ -13,3 +13,54 @@ from neural_network import (
 # TRAINING PARAMETERS
 LEARNING_RATE = 0.001
 EPOCHS = 1000
+
+# TRAIN NEURAL NETWORK
+
+def train_network():
+
+    # Load training dataset.
+    inputs, targets = create_dataset()
+
+    # Initialise neural network.
+    parameters = create_network()
+
+    # Store loss values for each epoch.
+    loss_history = []
+
+    # Training loop.
+    for epoch in range(EPOCHS):
+
+        # Forward propagation.
+        predictions, cache = forward_propagation(inputs, parameters)
+
+        # Calculate prediction error.
+        loss = calculate_loss(predictions, targets)
+
+        # Backpropagation.
+        gradients = backward_propagation(
+            predictions, targets, parameters, cache
+        )
+
+        # Update network parameters.
+        parameters = update_parameters(
+            parameters, gradients, LEARNING_RATE
+        )
+
+        # Save loss.
+        loss_history.append(loss)
+
+        # Display progress every 100 epochs.
+        if (epoch + 1) % 100 == 0:
+            print(f"Epoch {epoch + 1}/{EPOCHS} - Loss: {loss:.6f}")
+
+    return parameters, loss_history
+
+
+# RUN TRAINING
+if __name__ == "__main__":
+
+    parameters, loss_history = train_network()
+
+    print("\nTraining completed!")
+    print("Initial loss:", loss_history[0])
+    print("Final loss:", loss_history[-1])
