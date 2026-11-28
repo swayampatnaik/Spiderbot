@@ -115,6 +115,26 @@ def backward_propagation(predictions, targets, parameters, cache):
 
 
 
+# UPDATE NETWORK PARAMETERS
+def update_parameters(parameters, gradients, learning_rate):
+
+    weights_1, biases_1, weights_2, biases_2, weights_3, biases_3 = parameters
+
+    d_weights_1, d_biases_1, d_weights_2, d_biases_2, d_weights_3, d_biases_3 = gradients
+
+    # Update weights and biases using gradient descent.
+    weights_1 -= learning_rate * d_weights_1
+    biases_1 -= learning_rate * d_biases_1
+
+    weights_2 -= learning_rate * d_weights_2
+    biases_2 -= learning_rate * d_biases_2
+
+    weights_3 -= learning_rate * d_weights_3
+    biases_3 -= learning_rate * d_biases_3
+
+    return parameters
+
+
 
 # TEST NEURAL NETWORK
 if __name__ == "__main__":
