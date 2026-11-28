@@ -31,6 +31,12 @@ def relu(x):
     return np.maximum(0, x)
 
 
+# RELU DERIVATIVE
+def relu_derivative(x):
+
+    return (x > 0).astype(float)
+
+
 # FORWARD PROPAGATION
 def forward_propagation(inputs, parameters):
 
