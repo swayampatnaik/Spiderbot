@@ -51,7 +51,7 @@ if __name__ == "__main__":
 
     predictions, cache = forward_propagation(timesteps, parameters)
 
-    print("Input timestep:", timestep)
+    print("Number of timesteps:", len(timesteps))
     print("Prediction shape:", predictions.shape)
     print("Predicted joint angles:", predictions)
 
