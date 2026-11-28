@@ -1,0 +1,75 @@
+import numpy as np
+
+
+# NEURAL NETWORK PARAMETERS
+
+INPUT_SIZE = 1
+HIDDEN_SIZE = 64
+OUTPUT_SIZE = 24
+
+# INITIALISE NETWORK PARAMETERS
+def initialise_parameters():
+
+    # Input layer to hidden layer 1.
+    weights_1 = np.random.randn(INPUT_SIZE, HIDDEN_SIZE) * np.sqrt(2 / INPUT_SIZE)
+    biases_1 = np.zeros((1, HIDDEN_SIZE))
+
+    # Hidden layer 1 to hidden layer 2.
+    weights_2 = np.random.randn(HIDDEN_SIZE, HIDDEN_SIZE) * np.sqrt(2 / HIDDEN_SIZE)
+    biases_2 = np.zeros((1, HIDDEN_SIZE))
+
+    # Hidden layer 2 to output layer.
+    weights_3 = np.random.randn(HIDDEN_SIZE, OUTPUT_SIZE) * np.sqrt(2 / HIDDEN_SIZE)
+    biases_3 = np.zeros((1, OUTPUT_SIZE))
+
+    return weights_1, biases_1, weights_2, biases_2, weights_3, biases_3
+
+
+# RELU ACTIVATION FUNCTION
+def relu(x):
+
+    return np.maximum(0, x)
+
+
+# FORWARD PROPAGATION
+def forward_propagation(inputs, parameters):
+
+    weights_1, biases_1, weights_2, biases_2, weights_3, biases_3 = parameters
+
+    # First hidden layer.
+    z1 = np.dot(inputs, weights_1) + biases_1
+    a1 = relu(z1)
+
+    # Second hidden layer.
+    z2 = np.dot(a1, weights_2) + biases_2
+    a2 = relu(z2)
+
+    # Output layer (linear activation).
+    predictions = np.dot(a2, weights_3) + biases_3
+
+    return predictions
+
+
+# INITIALISE NEURAL NETWORK
+def create_network():
+
+    parameters = initialise_parameters()
+    return parameters
+
+
+
+# TEST NEURAL NETWORK
+if __name__ == "__main__":
+
+    # Create the network.
+    parameters = create_network()
+
+    # Generate a sample input.
+    sample_input = np.array([[0.5]])
+
+    # Generate a prediction.
+    prediction = forward_propagation(sample_input, parameters)
+
+    print("Input shape:", sample_input.shape)
+    print("Prediction shape:", prediction.shape)
+    print("Predicted joint angles:", prediction)
