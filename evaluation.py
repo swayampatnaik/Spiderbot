@@ -129,16 +129,19 @@ def evaluate_chromosome(chromosome):
 
         time.sleep(0.1)
 
-    # Read the GPS results.
-    start_position, end_position = read_evaluation_result()
+    # Read the evaluation results.
+    start_position, end_position, minimum_height, fall_detected = read_evaluation_result()
 
     # Calculate fitness.
-    fitness = calculate_fitness(start_position, end_position)
+    fitness = calculate_fitness(start_position, end_position, fall_detected)
 
     print("\nCHROMOSOME EVALUATION COMPLETED")
     print("Starting position:", start_position)
     print("Ending position:", end_position)
+    print("Minimum height:", minimum_height)
+    print("Fall detected:", fall_detected)
     print("Fitness:", fitness)
+
 
     return fitness
 
