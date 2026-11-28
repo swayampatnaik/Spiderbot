@@ -19,3 +19,22 @@ def plot_loss(loss_history):
 
     plt.tight_layout()
     plt.show()
+
+
+# PLOT PREDICTED JOINT ANGLES
+def plot_predicted_angles(predictions):
+
+    timesteps = range(len(predictions))
+
+    plt.figure(figsize=(12, 6))
+
+    for joint in range(predictions.shape[1]):
+        plt.plot(timesteps, predictions[:, joint], label=f"Joint {joint + 1}")
+
+    plt.title("Neural Network Predicted Joint Angles")
+    plt.xlabel("Timestep")
+    plt.ylabel("Joint Angle")
+    plt.legend(bbox_to_anchor=(1.05, 1), loc="upper left")
+    plt.grid(True)
+    plt.tight_layout()
+    plt.show()
