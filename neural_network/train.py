@@ -79,8 +79,12 @@ if __name__ == "__main__":
         biases_3=parameters[5]
     )
 
-    print("Model saved to:", model_path)
-
     print("\nTraining completed!")
     print("Initial loss:", loss_history[0])
     print("Final loss:", loss_history[-1])
+
+    print("Model saved to:", model_path)
+    
+    # Display training loss graph.
+    plot_loss(loss_history)
+
