@@ -37,3 +37,20 @@ def predict_angles(timestep, parameters):
     predictions, cache = forward_propagation(inputs, parameters)
 
     return predictions
+
+
+# TEST PREDICTION
+if __name__ == "__main__":
+
+    # Load trained model.
+    parameters = load_model()
+
+    # Choose a sample timestep.
+    timestep = 0.5
+
+    # Predict joint angles.
+    predictions = predict_angles(timestep, parameters)
+
+    print("Input timestep:", timestep)
+    print("Prediction shape:", predictions.shape)
+    print("Predicted joint angles:", predictions)
