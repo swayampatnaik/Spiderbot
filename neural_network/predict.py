@@ -2,8 +2,9 @@ import numpy as np
 import os
 
 from neural_network import forward_propagation
-from visualisation import plot_predicted_angles
+from visualisation import plot_predicted_angles, plot_joint_comparison
 from dataset import create_dataset
+
 
 
 # LOAD TRAINED MODEL
@@ -74,6 +75,8 @@ if __name__ == "__main__":
 
     # EVALUATE PREDICTIONS
     evaluate_predictions(predictions, targets)
+
+    plot_joint_comparison(predictions, targets)
 
     # Plot the predicted joint angles.
     plot_predicted_angles(predictions)

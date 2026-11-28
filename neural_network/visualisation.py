@@ -38,3 +38,22 @@ def plot_predicted_angles(predictions):
     plt.grid(True)
     plt.tight_layout()
     plt.show()
+
+
+# COMPARE ACTUAL AND PREDICTED JOINT ANGLES
+def plot_joint_comparison(predictions, targets, joint_index=0):
+
+    timesteps = range(len(predictions))
+
+    plt.figure(figsize=(10, 5))
+
+    plt.plot(timesteps, targets[:, joint_index], label="Actual GA Angles")
+    plt.plot(timesteps, predictions[:, joint_index], label="Predicted Angles")
+
+    plt.title(f"Joint {joint_index + 1}: Actual vs Predicted")
+    plt.xlabel("Timestep")
+    plt.ylabel("Joint Angle (radians)")
+    plt.legend()
+    plt.grid(True)
+    plt.tight_layout()
+    plt.show()
