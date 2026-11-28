@@ -3,6 +3,7 @@ import os
 
 from neural_network import forward_propagation
 from visualisation import plot_predicted_angles
+from dataset import create_dataset
 
 
 # LOAD TRAINED MODEL
@@ -38,6 +39,19 @@ def predict_angles(timestep, parameters):
     predictions, cache = forward_propagation(inputs, parameters)
 
     return predictions
+
+
+# EVALUATE NETWORK PREDICTIONS
+def evaluate_predictions(predictions, targets):
+
+    mse = np.mean((predictions - targets) ** 2)
+
+    mae = np.mean(np.abs(predictions - targets))
+
+    print("\nMODEL EVALUATION")
+    print("----------------")
+    print("Mean Squared Error:", mse)
+    print("Mean Absolute Error:", mae)
 
 
 # TEST PREDICTION
