@@ -1,6 +1,7 @@
 import numpy as np
 import os
 
+from visualisation import plot_loss
 from dataset import create_dataset
 from neural_network import (
     create_network,
