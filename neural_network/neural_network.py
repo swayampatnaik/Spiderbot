@@ -159,3 +159,28 @@ if __name__ == "__main__":
     loss = calculate_loss(prediction, sample_targets)
 
     print("Mean Squared Error:", loss)
+
+    # Test one training update.
+    learning_rate = 0.001
+
+    # Calculate gradients.
+    gradients = backward_propagation(
+        prediction, sample_targets, parameters, cache
+    )
+
+    # Update network parameters.
+    parameters = update_parameters(
+        parameters, gradients, learning_rate
+    )
+
+    # Generate a new prediction.
+    updated_prediction, updated_cache = forward_propagation(
+        sample_input, parameters
+    )
+
+    # Calculate the updated loss.
+    updated_loss = calculate_loss(
+        updated_prediction, sample_targets
+    )
+
+    print("Loss after update:", updated_loss)
