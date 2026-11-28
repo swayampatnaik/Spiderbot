@@ -83,7 +83,7 @@ if __name__ == "__main__":
     sample_input = np.array([[0.5]])
 
     # Generate a prediction.
-    prediction = forward_propagation(sample_input, parameters)
+    prediction, cache = forward_propagation(sample_input, parameters)
 
     print("Input shape:", sample_input.shape)
     print("Prediction shape:", prediction.shape)
