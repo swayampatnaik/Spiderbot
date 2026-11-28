@@ -69,5 +69,11 @@ if __name__ == "__main__":
     print("Prediction shape:", predictions.shape)
     print("Predicted joint angles:", predictions)
 
+    # LOAD ORIGINAL GA TARGETS
+    inputs, targets = create_dataset()
+
+    # EVALUATE PREDICTIONS
+    evaluate_predictions(predictions, targets)
+
     # Plot the predicted joint angles.
     plot_predicted_angles(predictions)
