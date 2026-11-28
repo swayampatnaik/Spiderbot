@@ -11,7 +11,7 @@ def calculate_fitness(start_position, end_position, fall_detected):
 
     # Penalise chromosomes that cause the spider to fall.
     if fall_detected:
-        fitness = distance * 0.5
+        fitness = distance * 0.25
     else:
         fitness = distance
 
