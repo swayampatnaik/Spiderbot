@@ -79,3 +79,11 @@ if __name__ == "__main__":
     print("Input shape:", sample_input.shape)
     print("Prediction shape:", prediction.shape)
     print("Predicted joint angles:", prediction)
+
+    # Create sample target values.
+    sample_targets = np.zeros((1, 24))
+
+    # Calculate prediction error.
+    loss = calculate_loss(prediction, sample_targets)
+
+    print("Mean Squared Error:", loss)
