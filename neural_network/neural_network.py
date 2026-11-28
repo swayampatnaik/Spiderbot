@@ -53,7 +53,10 @@ def forward_propagation(inputs, parameters):
     # Output layer (linear activation).
     predictions = np.dot(a2, weights_3) + biases_3
 
-    return predictions
+    # Store intermediate values for backpropagation.
+    cache = (inputs, z1, a1, z2, a2)
+
+    return predictions, cache
 
 
 # INITIALISE NEURAL NETWORK
