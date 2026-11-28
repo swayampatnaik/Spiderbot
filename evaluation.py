@@ -10,19 +10,15 @@ from fitness import calculate_fitness
 # FILE PATHS
 
 current_folder = os.path.dirname(os.path.abspath(__file__))
-
 project_folder = os.path.dirname(current_folder)
-
 controller_folder = os.path.join(project_folder, "Spider_world_demo", "controllers", "ga_controller")
-
 gait_file = os.path.join(controller_folder, "gait.csv")
-
 result_file = os.path.join(controller_folder, "evaluation_result.csv")
-
 status_file = os.path.join(controller_folder, "status.txt")
-
 run_request_file = os.path.join(controller_folder, "run_request.txt")
-
+ready_file = os.path.join(controller_folder, "ready.txt")
+evaluation_id_file = os.path.join(controller_folder, "evaluation_id.txt")
+evaluation_counter = 0
 
 
 # SAVE CHROMOSOME AS GAIT CSV
@@ -68,20 +64,47 @@ def read_evaluation_result():
     return start_position, end_position
 
 
-# EVALUATE ONE CHROMOSOME
+# WAIT FOR WEBOTS TO BE READY
 
+def wait_for_webots():
+
+    print("\nWaiting for Webots controller to become ready...")
+
+    while True:
+
+        if os.path.exists(ready_file):
+
+            print("Webots controller is ready.")
+
+            return
+
+        time.sleep(0.5)
+
+
+# EVALUATE ONE CHROMOSOME
 
 def evaluate_chromosome(chromosome):
 
-    # Remove results and status from the previous evaluation.
-    if os.path.exists(result_file):
-        os.remove(result_file)
+    global evaluation_counter
+    evaluation_counter += 1
+    evaluation_id = str(evaluation_counter)
 
-    if os.path.exists(status_file):
-        os.remove(status_file)
+    # Remove signals and results from the previous evaluation.
+    for file_path in [result_file, status_file, run_request_file]:
+        if os.path.exists(file_path):
+            os.remove(file_path)
 
     # Save the chromosome for Webots.
     save_gait(chromosome)
+
+    # Wait until Webots is ready to receive a chromosome.
+    wait_for_webots()
+
+
+    # Send the evaluation ID to Webots.
+    with open(evaluation_id_file, "w") as file:
+        file.write(evaluation_id)
+
 
     # Tell Webots that a new chromosome is ready.
     with open(run_request_file, "w") as file:
@@ -91,23 +114,15 @@ def evaluate_chromosome(chromosome):
     print("Waiting for evaluation to finish...")
 
     # Wait for Webots to finish.
-    timeout = 300
-    start_time = time.monotonic()
+    print("\nWaiting for Webots...")
 
     while True:
-
         if os.path.exists(status_file):
-
             with open(status_file, "r") as file:
                 status = file.read().strip()
 
-            if status == "finished":
+            if status == f"finished,{evaluation_id}":
                 break
-
-        if time.monotonic() - start_time > timeout:
-            raise TimeoutError(
-                "Webots did not finish evaluating the chromosome."
-            )
 
         time.sleep(0.1)
 
