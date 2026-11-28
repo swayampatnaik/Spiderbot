@@ -8,10 +8,10 @@ from chromosome import (create_population, minimum_angles, maximum_angles)
 #PARAMETERS
 
 POPULATION_SIZE = 700
-NUM_GENERATIONS = 25
+NUM_GENERATIONS = 24
 
 #SELECTION PARAMETERS
-TOURNAMENT_SIZE = 3
+#TOURNAMENT_SIZE = 3
 
 #ELITISM PARAMETERS
 ELITE_COUNT = 2
@@ -46,14 +46,36 @@ os.makedirs(experiment_folder, exist_ok=False)
 
 def selection(population, fitness_scores):
 
-    #Tournament selection.
+    #TOURNAMENT SELECTION.
     #Randomly selects three chromosomes and returnsthe one with the highest fitness.
 
-    contestants = np.random.choice(len(population), size=TOURNAMENT_SIZE, replace=False)
+    #contestants = np.random.choice(len(population), size=TOURNAMENT_SIZE, replace=False)
 
-    best_contestant = contestants[np.argmax(fitness_scores[contestants])]
+    #best_contestant = contestants[np.argmax(fitness_scores[contestants])]
 
-    return population[best_contestant].copy()
+    #return population[best_contestant].copy()
+
+    # ROULETTE WHEEL SELECTION
+    # Calculate the total fitness of the population.
+    total_fitness = np.sum(fitness_scores)
+
+    # Handle the situation where every chromosome has zero fitness.
+    if total_fitness == 0:
+
+        probabilities = np.ones(len(population)) / len(population)
+
+    else:
+
+        # Calculate the selection probability of each chromosome.
+        probabilities = fitness_scores / total_fitness
+
+    # Randomly select one chromosome using roulette wheel selection.
+    selected_index = np.random.choice(
+        len(population),
+        p=probabilities
+    )
+
+    return population[selected_index].copy()
 
 
 #CROSSOVER FUNCTION
