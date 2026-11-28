@@ -5,7 +5,6 @@ from neural_network import forward_propagation
 
 
 # LOAD TRAINED MODEL
-
 def load_model():
 
     model_path = os.path.join(
@@ -25,3 +24,16 @@ def load_model():
     )
 
     return parameters
+
+
+
+# PREDICT JOINT ANGLES
+def predict_angles(timestep, parameters):
+
+    # Convert timestep into a NumPy input array.
+    inputs = np.array([[timestep]])
+
+    # Generate joint angle predictions.
+    predictions, cache = forward_propagation(inputs, parameters)
+
+    return predictions
