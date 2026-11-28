@@ -2,6 +2,7 @@ import numpy as np
 import os
 
 from neural_network import forward_propagation
+from visualisation import plot_predicted_angles
 
 
 # LOAD TRAINED MODEL
@@ -45,12 +46,14 @@ if __name__ == "__main__":
     # Load trained model.
     parameters = load_model()
 
-    # Choose a sample timestep.
-    timestep = 0.5
+    # Generate predictions for a range of timesteps.
+    timesteps = np.linspace(0, 1, 300).reshape(-1, 1)
 
-    # Predict joint angles.
-    predictions = predict_angles(timestep, parameters)
+    predictions, cache = forward_propagation(timesteps, parameters)
 
     print("Input timestep:", timestep)
     print("Prediction shape:", predictions.shape)
     print("Predicted joint angles:", predictions)
+
+    # Plot the predicted joint angles.
+    plot_predicted_angles(predictions)
