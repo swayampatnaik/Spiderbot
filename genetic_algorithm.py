@@ -8,7 +8,7 @@ from chromosome import (create_population, minimum_angles, maximum_angles)
 #PARAMETERS
 
 POPULATION_SIZE = 700
-NUM_GENERATIONS = 24
+NUM_GENERATIONS = 25
 
 #SELECTION PARAMETERS
 #TOURNAMENT_SIZE = 3
@@ -40,6 +40,13 @@ experiment_folder = os.path.join(results_folder, experiment_name)
 
 os.makedirs(experiment_folder, exist_ok=False)
 
+# # RESUME EXISTING EXPERIMENT
+# experiment_name = "experiment_20261128_220713"
+
+# experiment_folder = os.path.join(results_folder, experiment_name)
+
+# if not os.path.exists(experiment_folder):
+#     raise FileNotFoundError("Experiment folder not found!")
 
 
 #SELECTION FUNCTION
@@ -238,6 +245,32 @@ def save_generation(generation, population, fitness_scores):
 
 
 
+# LOAD SAVED GENERATION CHECKPOINT
+def load_checkpoint(generation):
+
+    checkpoint_file = os.path.join(
+        experiment_folder,
+        f"generation_{generation:03d}.npz"
+    )
+
+    if not os.path.exists(checkpoint_file):
+        raise FileNotFoundError(
+            f"Checkpoint not found: {checkpoint_file}"
+        )
+
+    checkpoint = np.load(checkpoint_file)
+
+    population = checkpoint["chromosomes"]
+    fitness_scores = checkpoint["fitness"]
+
+    print("\nCheckpoint loaded successfully.")
+    print("Generation:", generation)
+    print("Population shape:", population.shape)
+    print("Fitness shape:", fitness_scores.shape)
+
+    return population, fitness_scores
+
+
 #MAIN GENETIC ALGORITHM FUNCTION/LOOP
 
 def genetic_algorithm(evaluate_population):
@@ -250,8 +283,53 @@ def genetic_algorithm(evaluate_population):
     print("Population created with size:", len(population))
     print("Chromosome shape:", population[0].shape)
 
+    # print("Resuming Genetic Algorithm...")
 
-    #main evaluation loop
+    # # Load the saved generation 21 population.
+    # population, fitness_scores = load_checkpoint(21)
+
+    # # Start from the next generation.
+    # start_generation = 22
+
+    # print("Population created with size:", len(population))
+    # print("Chromosome shape:", population[0].shape)
+
+    # # Resume from the next generation.
+    # for generation in range(start_generation, NUM_GENERATIONS + 1):
+
+    #     print("\nCreating generation:", generation)
+
+    #     # Create the next population using the previous generation.
+    #     population = create_next_generation(population, fitness_scores)
+
+    #     print("Next generation created with population size:", len(population))
+
+    #     print("\nEvaluating generation:", generation)
+
+    #     # Evaluate the new population.
+    #     fitness_scores = evaluate_population(population)
+
+    #     # Check that every chromosome has a fitness score.
+    #     if fitness_scores.shape != (POPULATION_SIZE,):
+
+    #         raise ValueError(
+    #             "The evaluator must return exactly "
+    #             f"{POPULATION_SIZE} fitness scores."
+    #         )
+
+    #     if not np.all(np.isfinite(fitness_scores)):
+
+    #         raise ValueError(
+    #             "Fitness scores contain invalid values."
+    #         )
+
+    #     # Save the generation results.
+    #     save_generation(generation, population, fitness_scores)
+
+
+    # print("\nGenetic Algorithm completed.")
+    
+    # #main evaluation loop
     for generation in range(NUM_GENERATIONS + 1):
 
         print("\nEvaluating generation:", generation)
@@ -288,7 +366,6 @@ def genetic_algorithm(evaluate_population):
 
 
     print("\nGenetic Algorithm completed.")
-
 
 
 if __name__ == "__main__":
