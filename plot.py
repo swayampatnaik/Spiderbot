@@ -22,6 +22,40 @@ latest_experiment = sorted(experiments)[-1]
 
 experiment_folder = os.path.join(results_folder, latest_experiment)
 
+# READ EXPERIMENT PARAMETERS
+details_file = os.path.join(
+    experiment_folder,
+    "experiment_details.txt"
+)
+
+experiment_details = {}
+
+if os.path.exists(details_file):
+
+    with open(details_file, "r") as file:
+
+        for line in file:
+
+            parameter, value = line.strip().split(":", 1)
+
+            experiment_details[parameter] = value
+
+else:
+
+    print("Experiment details file not found.")
+    print("Using default experiment settings.")
+
+    experiment_details = {
+        "Population Size": "700",
+        "Generations": "26",
+        "Selection": "Roulette Wheel",
+        "Elitism": "2",
+        "Crossover Rate": "0.8",
+        "Mutation Rate": "0.001",
+        "Mutation Strength": "0.1",
+        "Fall Penalty": "0.25"
+    }
+
 statistics_file = os.path.join(
     experiment_folder,
     "generation_statistics.csv"
@@ -29,7 +63,6 @@ statistics_file = os.path.join(
 
 
 # READ GENERATION STATISTICS
-
 generations = []
 best_fitness = []
 average_fitness = []
@@ -48,7 +81,6 @@ with open(statistics_file, "r", newline="") as file:
 
 
 # PLOT FITNESS AGAINST GENERATION
-
 plt.figure(figsize=(10, 6))
 
 plt.plot(
@@ -74,13 +106,35 @@ plt.plot(
 
 plt.xlabel("Generation")
 plt.ylabel("Fitness (metres)")
-plt.title("Genetic Algorithm Fitness Progression")
+plt.title(
+    f"Genetic Algorithm Fitness Progression\n"
+    f"{latest_experiment}",
+    fontsize=13
+)
+
+# Display experiment parameters underneath the title.
+parameter_text = (
+    f"Population: {experiment_details['Population Size']} | "
+    f"Selection: {experiment_details['Selection']} | "
+    f"Elitism: {experiment_details['Elitism']}\n"
+    f"Crossover: {experiment_details['Crossover Rate']} | "
+    f"Mutation: {experiment_details['Mutation Rate']} | "
+    f"Mutation Strength: {experiment_details['Mutation Strength']} | "
+    f"Fall Penalty: {experiment_details['Fall Penalty']}"
+)
+
+plt.gcf().text(
+    0.5, 0.91,
+    parameter_text,
+    ha="center",
+    fontsize=9
+)
 
 plt.xticks(generations)
 plt.grid(True)
 plt.legend()
 
-plt.tight_layout()
+plt.tight_layout(rect=[0, 0, 1, 0.85])
 
 # Save the graph in the experiment folder.
 graph_file = os.path.join(
