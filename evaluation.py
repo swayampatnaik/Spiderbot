@@ -92,7 +92,6 @@ def wait_for_webots():
 
 
 # EVALUATE ONE CHROMOSOME
-
 def evaluate_chromosome(chromosome):
 
     global evaluation_counter
@@ -140,7 +139,11 @@ def evaluate_chromosome(chromosome):
     start_position, end_position, minimum_height, fall_detected, poses_below_threshold = read_evaluation_result()
 
     # Calculate fitness.
-    fitness = calculate_fitness(start_position, end_position, fall_detected)
+    fitness = calculate_fitness(
+        start_position,
+        end_position,
+        poses_below_threshold
+    )
 
     print("\nCHROMOSOME EVALUATION COMPLETED")
     print("Starting position:", start_position)
