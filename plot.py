@@ -105,7 +105,7 @@ plt.plot(
 )
 
 plt.xlabel("Generation")
-plt.ylabel("Fitness (metres)")
+plt.ylabel("Fitness (Distance × Duration Multiplier)")
 plt.title(
     f"Genetic Algorithm Fitness Progression\n"
     f"Duration-Based Fall Penalty\n"
@@ -121,7 +121,7 @@ parameter_text = (
     f"Crossover: {experiment_details['Crossover Rate']} | "
     f"Mutation: {experiment_details['Mutation Rate']} | "
     f"Mutation Strength: {experiment_details['Mutation Strength']} | "
-    f"Fall Penalty: {experiment_details['Fall Penalty']}"
+    f"Fall Penalty: Duration-Based"
 )
 
 plt.gcf().text(
