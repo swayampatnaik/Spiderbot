@@ -40,6 +40,28 @@ experiment_folder = os.path.join(results_folder, experiment_name)
 
 os.makedirs(experiment_folder, exist_ok=False)
 
+# SAVE EXPERIMENT PARAMETERS
+experiment_details = {
+    "Population Size": POPULATION_SIZE,
+    "Generations": NUM_GENERATIONS,
+    "Selection": "Roulette Wheel",
+    "Elitism": ELITE_COUNT,
+    "Crossover Rate": CROSSOVER_RATE,
+    "Mutation Rate": MUTATION_RATE,
+    "Mutation Strength": MUTATION_STRENGTH,
+    "Fall Penalty": 0.25
+}
+
+details_file = os.path.join(
+    experiment_folder,
+    "experiment_details.txt"
+)
+
+with open(details_file, "w") as file:
+
+    for parameter, value in experiment_details.items():
+        file.write(f"{parameter}: {value}\n")
+
 # # RESUME EXISTING EXPERIMENT
 # experiment_name = "experiment_20261128_220713"
 
