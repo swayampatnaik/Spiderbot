@@ -38,14 +38,14 @@ def save_gait(chromosome):
 
 
 # READ WEBOTS EVALUATION RESULTS
+
+# READ WEBOTS EVALUATION RESULTS
 def read_evaluation_result():
 
     # Read GPS coordinates and fall information from evaluation_result.csv.
-
     with open(result_file, "r", newline="") as file:
 
         reader = csv.DictReader(file)
-
         row = next(reader)
 
     start_position = np.array([
@@ -61,10 +61,17 @@ def read_evaluation_result():
     ])
 
     minimum_height = float(row["minimum_height"])
-
     fall_detected = row["fall_detected"].strip().lower() == "true"
+    poses_below_threshold = int(row["poses_below_threshold"])
 
-    return start_position, end_position, minimum_height, fall_detected
+    return (
+        start_position,
+        end_position,
+        minimum_height,
+        fall_detected,
+        poses_below_threshold
+    )
+
 
 
 # WAIT FOR WEBOTS TO BE READY
