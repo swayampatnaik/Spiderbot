@@ -53,7 +53,7 @@ else:
         "Crossover Rate": "0.8",
         "Mutation Rate": "0.001",
         "Mutation Strength": "0.1",
-        "Fall Penalty": "0.25"
+        "Fall Penalty": "Duration-Based (300 Poses)"
     }
 
 statistics_file = os.path.join(
@@ -108,6 +108,7 @@ plt.xlabel("Generation")
 plt.ylabel("Fitness (metres)")
 plt.title(
     f"Genetic Algorithm Fitness Progression\n"
+    f"Duration-Based Fall Penalty\n"
     f"{latest_experiment}",
     fontsize=13
 )
