@@ -137,7 +137,7 @@ def evaluate_chromosome(chromosome):
         time.sleep(0.1)
 
     # Read the evaluation results.
-    start_position, end_position, minimum_height, fall_detected = read_evaluation_result()
+    start_position, end_position, minimum_height, fall_detected, poses_below_threshold = read_evaluation_result()
 
     # Calculate fitness.
     fitness = calculate_fitness(start_position, end_position, fall_detected)
@@ -147,6 +147,7 @@ def evaluate_chromosome(chromosome):
     print("Ending position:", end_position)
     print("Minimum height:", minimum_height)
     print("Fall detected:", fall_detected)
+    print("Poses below fall threshold:", poses_below_threshold)
     print("Fitness:", fitness)
 
 
