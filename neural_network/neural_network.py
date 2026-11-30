@@ -4,7 +4,7 @@ np.random.seed(42)
 
 # NEURAL NETWORK PARAMETERS
 
-INPUT_SIZE = 7
+INPUT_SIZE = 13
 HIDDEN_SIZE = 256
 OUTPUT_SIZE = 24
 
@@ -147,7 +147,7 @@ if __name__ == "__main__":
     parameters = create_network()
 
     # Generate a sample input.
-    sample_input = np.array([[0.5]])
+    sample_input = np.zeros((1, INPUT_SIZE))
 
     # Generate a prediction.
     prediction, cache = forward_propagation(sample_input, parameters)
