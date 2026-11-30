@@ -57,3 +57,31 @@ def plot_joint_comparison(predictions, targets, joint_index=0):
     plt.grid(True)
     plt.tight_layout()
     plt.show()
+
+
+
+def plot_training_comparison(predictions, targets, joint_index=0):
+
+    timesteps = range(len(predictions))
+
+    plt.figure(figsize=(10, 5))
+
+    plt.plot(
+        timesteps,
+        targets[:, joint_index],
+        label="Actual GA Angles"
+    )
+
+    plt.plot(
+        timesteps,
+        predictions[:, joint_index],
+        label="Predicted Angles"
+    )
+
+    plt.title(f"Training Data: Joint {joint_index + 1}")
+    plt.xlabel("Timestep")
+    plt.ylabel("Joint Angle (radians)")
+    plt.legend()
+    plt.grid(True)
+    plt.tight_layout()
+    plt.show()

@@ -1,7 +1,12 @@
 import numpy as np
 import os
 
-from visualisation import plot_loss
+from visualisation import (
+    plot_loss,
+    plot_joint_comparison,
+    plot_predicted_angles,
+    plot_training_comparison
+)
 from dataset import create_dataset
 from neural_network import (
     create_network,
@@ -14,7 +19,7 @@ from neural_network import (
 
 # TRAINING PARAMETERS
 LEARNING_RATE = 0.001
-EPOCHS = 1000
+EPOCHS = 5000
 
 # TRAIN NEURAL NETWORK
 
@@ -69,6 +74,9 @@ def train_network():
         if (epoch + 1) % 100 == 0:
             print(f"Epoch {epoch + 1}/{EPOCHS} - Loss: {loss:.6f}")
 
+    # Generate predictions for training data.
+    train_predictions, _ = forward_propagation(train_inputs, parameters)
+    
     # Evaluate network using unseen testing data.
     test_predictions, _ = forward_propagation(test_inputs, parameters)
 
@@ -78,13 +86,13 @@ def train_network():
     print(f"Training loss: {loss_history[-1]:.6f}")
     print(f"Testing loss: {test_loss:.6f}")
 
-    return parameters, loss_history, test_loss
+    return parameters, loss_history, test_loss, test_predictions, test_targets, train_predictions, train_targets
 
 
 # RUN TRAINING
 if __name__ == "__main__":
 
-    parameters, loss_history = train_network()
+    parameters, loss_history, test_loss, test_predictions, test_targets, train_predictions, train_targets = train_network()
     
     # Save trained network parameters.
     model_path = os.path.join(
@@ -111,3 +119,19 @@ if __name__ == "__main__":
     # Display training loss graph.
     plot_loss(loss_history)
 
+    # Display predicted joint angles across training data.
+    plot_predicted_angles(train_predictions)
+
+    # Compare predicted and actual angles for joint 1.
+    plot_joint_comparison(
+        test_predictions,
+        test_targets,
+        joint_index=0
+    )
+
+    # Compare predicted and actual angles for joint 1 in training data.
+    plot_training_comparison(
+        train_predictions,
+        train_targets,
+        joint_index=0
+    )

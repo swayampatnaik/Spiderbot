@@ -1,7 +1,7 @@
 
 import numpy as np
 import os
-
+import matplotlib.pyplot as plt
 
 # DATASET PARAMETERS
 
@@ -43,6 +43,12 @@ def create_dataset():
     inputs = create_inputs()
     targets = create_targets()
 
+    # Calculate changes in joint angles between consecutive poses.
+    angle_changes = np.abs(np.diff(targets, axis=0))
+
+    print("\nAverage frame-to-frame angle change:", np.mean(angle_changes))
+    print("Maximum frame-to-frame angle change:", np.max(angle_changes))
+
     return inputs, targets
 
 
@@ -61,3 +67,14 @@ if __name__ == "__main__":
     print("\nMinimum joint angle:", np.min(targets))
     print("Maximum joint angle:", np.max(targets))
     print("Mean joint angle:", np.mean(targets))
+
+    # Plot the actual GA movement of joint 1.
+    plt.figure(figsize=(10, 5))
+    plt.plot(inputs, targets[:, 0])
+
+    plt.title("GA Joint 1 Movement")
+    plt.xlabel("Timestep")
+    plt.ylabel("Joint Angle (radians)")
+    plt.grid(True)
+    plt.tight_layout()
+    plt.show()
