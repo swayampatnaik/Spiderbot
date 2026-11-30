@@ -3,6 +3,7 @@ import numpy as np
 import os
 import matplotlib.pyplot as plt
 
+
 # DATASET PARAMETERS
 
 NUMBER_OF_POSES = 300
@@ -21,9 +22,9 @@ def create_inputs():
     return inputs
 
 
-
 # LOAD GA-GENERATED TARGET DATA
 def create_targets():
+
     dataset_path = os.path.join(
         os.path.dirname(__file__),
         "..",
@@ -33,8 +34,15 @@ def create_targets():
     )
 
     targets = np.loadtxt(dataset_path, delimiter=",")
-    return targets
 
+    # Check that the GA data has the expected dimensions.
+    if targets.shape != (NUMBER_OF_POSES, NUMBER_OF_JOINTS):
+        raise ValueError(
+            f"Expected target shape ({NUMBER_OF_POSES}, "
+            f"{NUMBER_OF_JOINTS}), but received {targets.shape}"
+        )
+
+    return targets
 
 
 # CREATE COMPLETE DATASET
@@ -50,7 +58,6 @@ def create_dataset():
     print("Maximum frame-to-frame angle change:", np.max(angle_changes))
 
     return inputs, targets
-
 
 
 # TEST DATASET
