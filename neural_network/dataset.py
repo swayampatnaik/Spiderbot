@@ -10,14 +10,18 @@ NUMBER_OF_POSES = 300
 NUMBER_OF_JOINTS = 24
 
 
-# CREATE INPUT DATA
 def create_inputs():
+    timesteps = np.linspace(0, 1, NUMBER_OF_POSES)
 
-    # Create 300 evenly spaced timesteps between 0 and 1.
-    inputs = np.linspace(0, 1, NUMBER_OF_POSES)
-
-    # Reshape into a column vector (300, 1).
-    inputs = inputs.reshape(-1, 1)
+    inputs = np.column_stack([
+        timesteps,
+        np.sin(2 * np.pi * timesteps),
+        np.cos(2 * np.pi * timesteps),
+        np.sin(4 * np.pi * timesteps),
+        np.cos(4 * np.pi * timesteps),
+        np.sin(8 * np.pi * timesteps),
+        np.cos(8 * np.pi * timesteps)
+    ])
 
     return inputs
 

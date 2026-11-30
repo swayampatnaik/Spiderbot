@@ -29,7 +29,7 @@ def plot_predicted_angles(predictions, inputs=None):
     if inputs is None:
         timesteps = range(len(predictions))
     else:
-        timesteps = inputs.flatten()
+        timesteps = inputs[:, 0]
 
     plt.figure(figsize=(12, 6))
 
@@ -49,7 +49,7 @@ def plot_predicted_angles(predictions, inputs=None):
 
 def plot_joint_comparison(inputs, predictions, targets, joint_index=0):
 
-    timesteps = inputs.flatten()
+    timesteps = inputs[:, 0]
 
     plt.figure(figsize=(10, 5))
 
@@ -69,7 +69,7 @@ def plot_joint_comparison(inputs, predictions, targets, joint_index=0):
 
 def plot_training_comparison(inputs, predictions, targets, joint_index=0):
 
-    timesteps = inputs.flatten()
+    timesteps = inputs[:, 0]
 
     plt.figure(figsize=(10, 5))
 
