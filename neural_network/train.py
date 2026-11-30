@@ -95,13 +95,34 @@ def train_network():
     print(f"Training loss: {train_loss:.6f}")
     print(f"Testing loss: {test_loss:.6f}")
 
-    return parameters, loss_history, test_loss, test_predictions, test_targets, train_predictions, train_targets
-
+    return (
+        parameters,
+        loss_history,
+        train_loss,
+        test_loss,
+        train_inputs,
+        test_inputs,
+        train_predictions,
+        train_targets,
+        test_predictions,
+        test_targets
+    )
 
 # RUN TRAINING
 if __name__ == "__main__":
 
-    parameters, loss_history, test_loss, test_predictions, test_targets, train_predictions, train_targets = train_network()
+    (
+        parameters,
+        loss_history,
+        train_loss,
+        test_loss,
+        train_inputs,
+        test_inputs,
+        train_predictions,
+        train_targets,
+        test_predictions,
+        test_targets
+    ) = train_network()
     
     # Save trained network parameters.
     model_path = os.path.join(
