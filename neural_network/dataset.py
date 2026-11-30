@@ -24,14 +24,15 @@ def create_inputs():
 
 # LOAD GA-GENERATED TARGET DATA
 def create_targets():
-
     dataset_path = os.path.join(
         os.path.dirname(__file__),
-        "best_chromosome_009.csv"
+        "..",
+        "results",
+        "experiment_20261129_145852",
+        "best_chromosome_025.csv"
     )
 
     targets = np.loadtxt(dataset_path, delimiter=",")
-
     return targets
 
 
