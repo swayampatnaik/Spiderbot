@@ -1,31 +1,43 @@
 # Neural Network Training – train.py
 
-The train.py file manages the training and testing process for the Neural Network. It uses the dataset created in dataset.py and the network functions from neural_network.py to train the model to predict the spider's 24 joint angles from a timestep input.
+The `train.py` file manages the training and testing process for the Neural Network. It uses the dataset from `dataset.py` and the network functions from `neural_network.py` to train the model to predict the spider's 24 joint angles.
 
-The training parameters are defined at the beginning of the file:
+## Training Parameters
+
+The training settings are defined at the beginning of the file:
+
 - **Learning rate:** 0.001, controlling how much the network's weights and biases are adjusted during training.
-- **Epochs:** 5000, determining how many times the network processes the training dataset.
+- **Epochs:** 2,000, determining how many times the network trains over the dataset.
+- **Batch size:** 16, meaning the network processes 16 training samples at a time before updating its parameters.
 
-The dataset is split into two sections:
-- **Training data:** The first 80% of the dataset (240 poses), used to train the network.
-- **Testing data:** The remaining 20% (60 poses), used to evaluate its predictions on data not used during training.
+## Training Process
 
-The network is initialised before entering the training loop. During each epoch, the following steps are performed:
+The dataset is randomly split into two sections:
 
-1. Forward propagation generates predictions for the training inputs.
-2. Mean Squared Error calculates the difference between predicted and expected joint angles.
-3. Backpropagation calculates the gradients of the network parameters.
+- **Training data:** 80% (240 poses), used to train the network.
+- **Testing data:** 20% (60 poses), used to evaluate predictions on samples not used during training.
+
+The network is initialised before entering the training loop. During each epoch, the training samples are shuffled and processed in smaller batches. For each batch:
+
+1. Forward propagation generates joint-angle predictions.
+2. Mean Squared Error measures the difference between predicted and expected angles.
+3. Backpropagation calculates the gradients.
 4. Gradient descent updates the weights and biases using the learning rate.
 
-The training loss is recorded after each epoch, and progress is printed every 100 epochs.
+The training loss is recorded after each epoch, with progress displayed every 100 epochs.
 
-Once training is complete, the network generates predictions for both the training and testing datasets. The testing loss is calculated to measure how accurately the model predicts joint angles for the testing data.
+## Evaluation and Visualisation
 
-The trained network parameters are then saved to model_parameters.npz so they can be reused without training the model again.
+Once training is complete, the network generates predictions for both training and testing data. The final training and testing losses are calculated to evaluate its performance.
 
-Finally, the visualisation functions are used to display:
-- Training loss across all epochs.
+The trained network parameters are saved to `model_parameters.npz`, allowing the model to be reused without training it again.
+
+The visualisation functions generate:
+- A graph showing training loss across all epochs.
 - Predicted joint angles across the training dataset.
-- Predicted versus actual joint angles for joint 1 in both the training and testing datasets.
+- Predicted versus actual joint angles for joint 1 in the testing dataset.
+- Predicted versus actual joint angles for joint 1 in the training dataset.
 
-Overall, this file brings together the dataset, Neural Network and visualisation functions to train the model, evaluate its performance and save the trained parameters.
+## Summary
+
+Overall, `train.py` brings together the dataset and Neural Network functions to train the model using mini-batch gradient descent, evaluate its predictions and save the trained parameters for generating a gait later.
