@@ -18,11 +18,13 @@ from neural_network import (
 
 
 # TRAINING PARAMETERS
-LEARNING_RATE = 0.005
-EPOCHS = 15000
+# TRAINING PARAMETERS
+LEARNING_RATE = 0.001
+EPOCHS = 2000
+BATCH_SIZE = 16
+
 
 # TRAIN NEURAL NETWORK
-
 def train_network():
 
     # Load training dataset.
@@ -54,31 +56,55 @@ def train_network():
     # Store loss values for each epoch.
     loss_history = []
 
-    # Training loop.
+    # Mini-batch training loop.
     for epoch in range(EPOCHS):
 
-        # Forward propagation using training data.
-        predictions, cache = forward_propagation(train_inputs, parameters)
+        # Shuffle training samples at the start of each epoch.
+        shuffled_indices = rng.permutation(len(train_inputs))
 
-        # Calculate training prediction error.
-        loss = calculate_loss(predictions, train_targets)
+        # Process the training data in batches.
+        for start in range(0, len(train_inputs), BATCH_SIZE):
 
-        # Backpropagation.
-        gradients = backward_propagation(
-            predictions, train_targets, parameters, cache
+            batch_indices = shuffled_indices[start:start + BATCH_SIZE]
+
+            batch_inputs = train_inputs[batch_indices]
+            batch_targets = train_targets[batch_indices]
+
+            # Forward propagation.
+            predictions, cache = forward_propagation(
+                batch_inputs, parameters
+            )
+
+            # Calculate batch prediction error.
+            loss = calculate_loss(predictions, batch_targets)
+
+            # Backpropagation.
+            gradients = backward_propagation(
+                predictions, batch_targets, parameters, cache
+            )
+
+            # Update network parameters.
+            parameters = update_parameters(
+                parameters, gradients, LEARNING_RATE
+            )
+
+        # Calculate loss across the complete training dataset.
+        epoch_predictions, _ = forward_propagation(
+            train_inputs, parameters
         )
 
-        # Update network parameters.
-        parameters = update_parameters(
-            parameters, gradients, LEARNING_RATE
+        epoch_loss = calculate_loss(
+            epoch_predictions, train_targets
         )
 
-        # Save loss.
-        loss_history.append(loss)
+        loss_history.append(epoch_loss)
 
         # Display progress every 100 epochs.
         if (epoch + 1) % 100 == 0:
-            print(f"Epoch {epoch + 1}/{EPOCHS} - Loss: {loss:.6f}")
+            print(
+                f"Epoch {epoch + 1}/{EPOCHS} "
+                f"- Loss: {epoch_loss:.6f}"
+            )
 
     # Generate predictions for training data.
     train_predictions, _ = forward_propagation(train_inputs, parameters)
