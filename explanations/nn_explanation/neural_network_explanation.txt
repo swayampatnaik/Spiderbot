@@ -1,0 +1,25 @@
+# Neural Network Implementation – neural_network.py
+
+The neural_network.py file contains the implementation of the Neural Network, including its architecture, activation functions, forward propagation, loss calculation, backpropagation and parameter updates.
+
+The network takes a single timestep value as input and predicts 24 joint angles for the spider.
+
+The network architecture consists of:
+- **Input layer:** 1 neuron, representing the current timestep.
+- **First hidden layer:** 128 neurons using the Tanh activation function.
+- **Second hidden layer:** 128 neurons using the Tanh activation function.
+- **Output layer:** 24 neurons, representing the predicted joint angles. A linear activation is used so the network can produce a range of angle values.
+
+The weights are randomly initialised, while the biases are initially set to zero. A fixed random seed is also used to make the initial network parameters reproducible.
+
+The file contains several functions that control how the network operates:
+
+- **forward_propagation():** Passes the input through each layer to generate predictions. It also stores intermediate values needed for backpropagation.
+- **calculate_loss():** Uses Mean Squared Error (MSE) to measure the difference between the predicted joint angles and the expected target angles.
+- **backward_propagation():** Calculates gradients by passing the prediction error backwards through the network using the chain rule.
+- **update_parameters():** Uses gradient descent to adjust the network's weights and biases based on the calculated gradients and learning rate.
+- **create_network():** Initialises the network parameters and returns them for training.
+
+When the file is run directly, it performs a small test using a sample timestep. It generates a prediction, calculates the loss, performs one training update and calculates the loss again to check that the network functions correctly.
+
+Overall, this file provides the core Neural Network operations, while train.py uses these functions to train the network using the dataset prepared in dataset.py.
