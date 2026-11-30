@@ -69,7 +69,16 @@ def train_network():
         if (epoch + 1) % 100 == 0:
             print(f"Epoch {epoch + 1}/{EPOCHS} - Loss: {loss:.6f}")
 
-    return parameters, loss_history
+    # Evaluate network using unseen testing data.
+    test_predictions, _ = forward_propagation(test_inputs, parameters)
+
+    test_loss = calculate_loss(test_predictions, test_targets)
+
+    print("\nTesting completed!")
+    print(f"Training loss: {loss_history[-1]:.6f}")
+    print(f"Testing loss: {test_loss:.6f}")
+
+    return parameters, loss_history, test_loss
 
 
 # RUN TRAINING
