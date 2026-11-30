@@ -12,18 +12,25 @@ OUTPUT_SIZE = 24
 def initialise_parameters():
 
     # Input layer to hidden layer 1.
-    weights_1 = np.random.randn(INPUT_SIZE, HIDDEN_SIZE) * np.sqrt(2 / INPUT_SIZE)
+    weights_1 = np.random.randn(INPUT_SIZE, HIDDEN_SIZE) * np.sqrt(
+        2 / (INPUT_SIZE + HIDDEN_SIZE)
+    )
     biases_1 = np.zeros((1, HIDDEN_SIZE))
 
     # Hidden layer 1 to hidden layer 2.
-    weights_2 = np.random.randn(HIDDEN_SIZE, HIDDEN_SIZE) * np.sqrt(2 / HIDDEN_SIZE)
+    weights_2 = np.random.randn(HIDDEN_SIZE, HIDDEN_SIZE) * np.sqrt(
+        2 / (HIDDEN_SIZE + HIDDEN_SIZE)
+    )
     biases_2 = np.zeros((1, HIDDEN_SIZE))
 
     # Hidden layer 2 to output layer.
-    weights_3 = np.random.randn(HIDDEN_SIZE, OUTPUT_SIZE) * np.sqrt(2 / HIDDEN_SIZE)
+    weights_3 = np.random.randn(HIDDEN_SIZE, OUTPUT_SIZE) * np.sqrt(
+        2 / (HIDDEN_SIZE + OUTPUT_SIZE)
+    )
     biases_3 = np.zeros((1, OUTPUT_SIZE))
 
     return weights_1, biases_1, weights_2, biases_2, weights_3, biases_3
+
 
 # ACTIVATION FUNCTION USING TAN HYPERBOLIC FUNCTION
 def tanh(x):
