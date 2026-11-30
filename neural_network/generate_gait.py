@@ -42,15 +42,8 @@ predictions, _ = forward_propagation(inputs, parameters)
 
 
 # APPLY JOINT LIMITS
-minimum_angles = np.tile(
-    [-1.5708, -1.5708, -2.0],
-    8
-)
-
-maximum_angles = np.tile(
-    [1.5708, 1.5708, 1.0],
-    8
-)
+minimum_angles = np.tile([-1.5708, -1.5708, -2.0], 8)
+maximum_angles = np.tile([1.5708, 1.5708, 1.0], 8)
 
 clipped_predictions = np.clip(
     predictions,
