@@ -129,10 +129,11 @@ if __name__ == "__main__":
     plot_loss(loss_history)
 
     # Display predicted joint angles across training data.
-    plot_predicted_angles(train_predictions)
+    plot_predicted_angles(train_predictions, train_inputs)
 
     # Compare predicted and actual angles for joint 1.
     plot_joint_comparison(
+        test_inputs,
         test_predictions,
         test_targets,
         joint_index=0
@@ -140,6 +141,7 @@ if __name__ == "__main__":
 
     # Compare predicted and actual angles for joint 1 in training data.
     plot_training_comparison(
+        train_inputs,
         train_predictions,
         train_targets,
         joint_index=0
