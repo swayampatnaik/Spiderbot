@@ -5,7 +5,7 @@ np.random.seed(42)
 # NEURAL NETWORK PARAMETERS
 
 INPUT_SIZE = 1
-HIDDEN_SIZE = 64
+HIDDEN_SIZE = 128
 OUTPUT_SIZE = 24
 
 # INITIALISE NETWORK PARAMETERS
@@ -25,17 +25,13 @@ def initialise_parameters():
 
     return weights_1, biases_1, weights_2, biases_2, weights_3, biases_3
 
-
-# RELU ACTIVATION FUNCTION
-def relu(x):
-
-    return np.maximum(0, x)
+# ACTIVATION FUNCTION USING TAN HYPERBOLIC FUNCTION
+def tanh(x):
+    return np.tanh(x)
 
 
-# RELU DERIVATIVE
-def relu_derivative(x):
-
-    return (x > 0).astype(float)
+def tanh_derivative(x):
+    return 1 - np.tanh(x) ** 2
 
 
 # FORWARD PROPAGATION
@@ -45,11 +41,11 @@ def forward_propagation(inputs, parameters):
 
     # First hidden layer.
     z1 = np.dot(inputs, weights_1) + biases_1
-    a1 = relu(z1)
+    a1 = tanh(z1)
 
     # Second hidden layer.
     z2 = np.dot(a1, weights_2) + biases_2
-    a2 = relu(z2)
+    a2 = tanh(z2)
 
     # Output layer (linear activation).
     predictions = np.dot(a2, weights_3) + biases_3
@@ -93,14 +89,14 @@ def backward_propagation(predictions, targets, parameters, cache):
 
     # Pass error backwards through second hidden layer.
     d_a2 = np.dot(d_predictions, weights_3.T)
-    d_z2 = d_a2 * relu_derivative(z2)
+    d_z2 = d_a2 * tanh_derivative(z2)
 
     d_weights_2 = np.dot(a1.T, d_z2)
     d_biases_2 = np.sum(d_z2, axis=0, keepdims=True)
 
     # Pass error backwards through first hidden layer.
     d_a1 = np.dot(d_z2, weights_2.T)
-    d_z1 = d_a1 * relu_derivative(z1)
+    d_z1 = d_a1 * tanh_derivative(z1)
 
     d_weights_1 = np.dot(inputs.T, d_z1)
     d_biases_1 = np.sum(d_z1, axis=0, keepdims=True)
