@@ -20,7 +20,13 @@ def create_inputs():
         np.sin(4 * np.pi * timesteps),
         np.cos(4 * np.pi * timesteps),
         np.sin(8 * np.pi * timesteps),
-        np.cos(8 * np.pi * timesteps)
+        np.cos(8 * np.pi * timesteps),
+        np.sin(16 * np.pi * timesteps),
+        np.cos(16 * np.pi * timesteps),
+        np.sin(32 * np.pi * timesteps),
+        np.cos(32 * np.pi * timesteps),
+        np.sin(64 * np.pi * timesteps),
+        np.cos(64 * np.pi * timesteps)
     ])
 
     return inputs
@@ -81,7 +87,7 @@ if __name__ == "__main__":
 
     # Plot the actual GA movement of joint 1.
     plt.figure(figsize=(10, 5))
-    plt.plot(inputs, targets[:, 0])
+    plt.plot(inputs[:, 0], targets[:, 0])
 
     plt.title("GA Joint 1 Movement")
     plt.xlabel("Timestep")
