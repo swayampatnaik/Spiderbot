@@ -29,13 +29,19 @@ def train_network():
     inputs, targets = create_dataset()
 
     # Split dataset into training and testing sets.
+    rng = np.random.default_rng(42)
+
+    indices = rng.permutation(len(inputs))
     split_index = int(len(inputs) * 0.8)
 
-    train_inputs = inputs[:split_index]
-    train_targets = targets[:split_index]
+    train_indices = np.sort(indices[:split_index])
+    test_indices = np.sort(indices[split_index:])
 
-    test_inputs = inputs[split_index:]
-    test_targets = targets[split_index:]
+    train_inputs = inputs[train_indices]
+    train_targets = targets[train_indices]
+
+    test_inputs = inputs[test_indices]
+    test_targets = targets[test_indices]
 
     print("Training input shape:", train_inputs.shape)
     print("Training target shape:", train_targets.shape)
@@ -76,14 +82,17 @@ def train_network():
 
     # Generate predictions for training data.
     train_predictions, _ = forward_propagation(train_inputs, parameters)
-    
+
+    # Calculate final training loss.
+    train_loss = calculate_loss(train_predictions, train_targets)
+
     # Evaluate network using unseen testing data.
     test_predictions, _ = forward_propagation(test_inputs, parameters)
 
     test_loss = calculate_loss(test_predictions, test_targets)
 
     print("\nTesting completed!")
-    print(f"Training loss: {loss_history[-1]:.6f}")
+    print(f"Training loss: {train_loss:.6f}")
     print(f"Testing loss: {test_loss:.6f}")
 
     return parameters, loss_history, test_loss, test_predictions, test_targets, train_predictions, train_targets
