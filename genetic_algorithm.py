@@ -34,7 +34,15 @@ results_folder = os.path.join(current_folder, "results")
 # Create results folder if it doesn't exist
 os.makedirs(results_folder, exist_ok=True)
 
-# Create a unique folder for this experiment
+# # RESUME EXISTING EXPERIMENT
+# experiment_name = "experiment_20261129_145852"
+
+# experiment_folder = os.path.join(results_folder, experiment_name)
+
+# if not os.path.exists(experiment_folder):
+#     raise FileNotFoundError("Experiment folder not found!")
+
+#Create a unique folder for this experiment
 experiment_name = datetime.now().strftime("experiment_%Y%m%d_%H%M%S")
 experiment_folder = os.path.join(results_folder, experiment_name)
 
@@ -62,13 +70,6 @@ with open(details_file, "w") as file:
     for parameter, value in experiment_details.items():
         file.write(f"{parameter}: {value}\n")
 
-# # RESUME EXISTING EXPERIMENT
-# experiment_name = "experiment_20261128_220713"
-
-# experiment_folder = os.path.join(results_folder, experiment_name)
-
-# if not os.path.exists(experiment_folder):
-#     raise FileNotFoundError("Experiment folder not found!")
 
 
 #SELECTION FUNCTION
@@ -305,18 +306,22 @@ def genetic_algorithm(evaluate_population):
     print("Population created with size:", len(population))
     print("Chromosome shape:", population[0].shape)
 
+    #########################################################################################################
+    # Resume algorithm loop incase of crash or interruption.
+
     # print("Resuming Genetic Algorithm...")
 
-    # # Load the saved generation 21 population.
-    # population, fitness_scores = load_checkpoint(21)
 
-    # # Start from the next generation.
-    # start_generation = 22
+    # # Load the completed generation 19 checkpoint.
+    # population, fitness_scores = load_checkpoint(19)
+
+    # # Start with generation 20.
+    # start_generation = 20
 
     # print("Population created with size:", len(population))
     # print("Chromosome shape:", population[0].shape)
 
-    # # Resume from the next generation.
+    # # Resume the genetic algorithm.
     # for generation in range(start_generation, NUM_GENERATIONS + 1):
 
     #     print("\nCreating generation:", generation)
@@ -333,25 +338,23 @@ def genetic_algorithm(evaluate_population):
 
     #     # Check that every chromosome has a fitness score.
     #     if fitness_scores.shape != (POPULATION_SIZE,):
-
     #         raise ValueError(
     #             "The evaluator must return exactly "
     #             f"{POPULATION_SIZE} fitness scores."
     #         )
 
     #     if not np.all(np.isfinite(fitness_scores)):
-
-    #         raise ValueError(
-    #             "Fitness scores contain invalid values."
-    #         )
+    #         raise ValueError("Fitness scores contain invalid values.")
 
     #     # Save the generation results.
     #     save_generation(generation, population, fitness_scores)
 
-
     # print("\nGenetic Algorithm completed.")
     
-    # #main evaluation loop
+    ##########################################################################################################
+
+
+    #main evaluation loop
     for generation in range(NUM_GENERATIONS + 1):
 
         print("\nEvaluating generation:", generation)

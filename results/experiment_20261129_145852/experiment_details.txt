@@ -1,0 +1,8 @@
+Population Size: 700
+Generations: 25
+Selection: Roulette Wheel
+Elitism: 2
+Crossover Rate: 0.8
+Mutation Rate: 0.001
+Mutation Strength: 0.1
+Fall Penalty: 0.25
