@@ -23,6 +23,20 @@ def train_network():
     # Load training dataset.
     inputs, targets = create_dataset()
 
+    # Split dataset into training and testing sets.
+    split_index = int(len(inputs) * 0.8)
+
+    train_inputs = inputs[:split_index]
+    train_targets = targets[:split_index]
+
+    test_inputs = inputs[split_index:]
+    test_targets = targets[split_index:]
+
+    print("Training input shape:", train_inputs.shape)
+    print("Training target shape:", train_targets.shape)
+    print("Testing input shape:", test_inputs.shape)
+    print("Testing target shape:", test_targets.shape)
+
     # Initialise neural network.
     parameters = create_network()
 
@@ -32,15 +46,15 @@ def train_network():
     # Training loop.
     for epoch in range(EPOCHS):
 
-        # Forward propagation.
-        predictions, cache = forward_propagation(inputs, parameters)
+        # Forward propagation using training data.
+        predictions, cache = forward_propagation(train_inputs, parameters)
 
-        # Calculate prediction error.
-        loss = calculate_loss(predictions, targets)
+        # Calculate training prediction error.
+        loss = calculate_loss(predictions, train_targets)
 
         # Backpropagation.
         gradients = backward_propagation(
-            predictions, targets, parameters, cache
+            predictions, train_targets, parameters, cache
         )
 
         # Update network parameters.
