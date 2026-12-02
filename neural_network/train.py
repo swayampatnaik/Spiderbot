@@ -1,12 +1,7 @@
 import numpy as np
 import os
 
-from visualisation import (
-    plot_loss,
-    plot_joint_comparison,
-    plot_predicted_angles,
-    plot_training_comparison
-)
+from visualisation import plot_all_results
 from dataset import create_dataset
 from neural_network import (
     create_network,
@@ -173,23 +168,12 @@ if __name__ == "__main__":
     print("Model saved to:", model_path)
     
     # Display training loss graph.
-    plot_loss(loss_history)
-
-    # Display predicted joint angles across training data.
-    plot_predicted_angles(train_predictions, train_inputs)
-
-    # Compare predicted and actual angles for joint 1.
-    plot_joint_comparison(
-        test_inputs,
-        test_predictions,
-        test_targets,
-        joint_index=0
-    )
-
-    # Compare predicted and actual angles for joint 1 in training data.
-    plot_training_comparison(
-        train_inputs,
-        train_predictions,
-        train_targets,
-        joint_index=0
+    plot_all_results(
+        loss_history,
+        inputs[train_indices],
+        training_predictions,
+        targets[train_indices],
+        inputs[test_indices],
+        testing_predictions,
+        targets[test_indices]
     )
