@@ -167,13 +167,13 @@ if __name__ == "__main__":
 
     print("Model saved to:", model_path)
     
-    # Display training loss graph.
+    # Display all neural network plots in one figure.
     plot_all_results(
         loss_history,
-        inputs[train_indices],
-        training_predictions,
-        targets[train_indices],
-        inputs[test_indices],
-        testing_predictions,
-        targets[test_indices]
+        train_inputs,
+        train_predictions,
+        train_targets,
+        test_inputs,
+        test_predictions,
+        test_targets
     )

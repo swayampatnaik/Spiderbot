@@ -46,12 +46,20 @@ The blue line represents the original GA joint angles, while the orange line rep
 The comparison shows how closely the network has learned the patterns in the data used during training.
 In the attached graph, the predictions follow some of the general variations in the original joint angles, but they are considerably smoother and do not reproduce many of the sharper changes. This suggests that the network has learned some underlying patterns but struggles to capture the full range of movement.
 
-## Graph 3 – Testing Data: Actual vs Predicted Joint Angles
+## Graph 3 – Training Data: Actual vs Predicted Joint Angles
+
+This graph compares the actual GA-generated angles with the Neural Network's predictions for Joint 1 using the training dataset.
+The blue line represents the original GA joint angles, while the orange line represents the network's predictions.
+The comparison shows how closely the network has learned the patterns in the data used during training.
+In the attached graph, the predictions follow some of the general variations in the original joint angles, but they are considerably smoother and do not reproduce many of the sharper changes. This suggests that the network has learned some underlying patterns but struggles to capture the full range of movement.
+
+## Graph 4 – Testing Data: Actual vs Predicted Joint Angles
 
 This graph compares the actual GA-generated angles with the Neural Network's predictions for Joint 1 using the testing dataset.
 Unlike the training comparison, these samples were not used to update the network's weights and biases. They provide an indication of how accurately the network predicts joint angles for held-out samples.
 The graph shows a larger difference between the actual and predicted values, with the network's predictions remaining relatively smooth while the original GA angles contain more sudden variations.
 This suggests that the network struggles to reproduce some of the more complex joint-angle changes, even when evaluating samples it has not trained on.
+
 
 # 3. Overall Summary
 
